@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>피자고고 🍕 - 고고하게 즐기는 피자</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="header">
+        <div class="header-container">
+            <a href="#home" class="logo">
+                <span class="logo-emoji">🍕</span>
+                <span class="logo-text">피자<em>고고</em></span>
+            </a>
+
+            <nav class="nav" id="nav">
+                <ul>
+                    <li><a href="#menu">메뉴소개</a></li>
+                    <li><a href="#story">피자스토리</a></li>
+                    <li><a href="#franchise">창업문의</a></li>
+                    <li><a href="#mypage" class="nav-mypage">마이페이지</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-search">
+                <input type="text" id="searchInput" placeholder="🔍 피자 검색..." oninput="searchPizza(this.value)" autocomplete="off">
+                <div class="search-dropdown" id="searchDropdown"></div>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()">☰</button>
+        </div>
+    </header>
+
+    <!-- ===== BANNER SLIDER ===== -->
+    <section class="banner-section" id="home">
+        <div class="banner-slider">
+            <div class="slides-wrapper" id="slidesWrapper">
+
+                <div class="slide slide-1">
+                    <div class="slide-inner">
+                        <div class="slide-pizza-img">
+                            <div class="pizza-float">🍕</div>
+                            <div class="deco-circle dc1"></div>
+                            <div class="deco-circle dc2"></div>
+                            <div class="deco-star">✦</div>
+                        </div>
+                        <div class="slide-text">
+                            <span class="slide-badge badge-best">✨ BEST SELLER</span>
+                            <h2>불고기 피자</h2>
+                            <p>달콤한 불고기와 쫄깃한 모짜렐라 치즈의<br>환상적인 만남! 한국인이 사랑하는 No.1 피자</p>
+                            <button class="slide-cta" onclick="scrollToMenu()">자세히 보기 →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide slide-2">
+                    <div class="slide-inner">
+                        <div class="slide-pizza-img">
+                            <div class="pizza-float spicy">🌶️🍕</div>
+                            <div class="deco-circle dc1"></div>
+                            <div class="deco-circle dc2"></div>
+                            <div class="deco-star">✦</div>
+                        </div>
+                        <div class="slide-text">
+                            <span class="slide-badge badge-new">🔥 NEW</span>
+                            <h2>불닭 크런치 피자</h2>
+                            <p>매콤달콤 불닭소스에 바삭한 치킨과<br>쫀득한 치즈 조합! 매운맛 러버들의 최애 픽!</p>
+                            <button class="slide-cta" onclick="scrollToMenu()">자세히 보기 →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide slide-3">
+                    <div class="slide-inner">
+                        <div class="slide-pizza-img">
+                            <div class="pizza-float hawaii">🍍🍕</div>
+                            <div class="deco-circle dc1"></div>
+                            <div class="deco-circle dc2"></div>
+                            <div class="deco-star">✦</div>
+                        </div>
+                        <div class="slide-text">
+                            <span class="slide-badge badge-popular">⭐ POPULAR</span>
+                            <h2>하와이안 선셋 피자</h2>
+                            <p>달콤한 파인애플과 햄, 특제 소스의<br>달콤하고 짭조름한 완벽한 밸런스!</p>
+                            <button class="slide-cta" onclick="scrollToMenu()">자세히 보기 →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide slide-4">
+                    <div class="slide-inner">
+                        <div class="slide-pizza-img">
+                            <div class="pizza-float cheese">🧀🍕</div>
+                            <div class="deco-circle dc1"></div>
+                            <div class="deco-circle dc2"></div>
+                            <div class="deco-star">✦</div>
+                        </div>
+                        <div class="slide-text">
+                            <span class="slide-badge badge-special">💎 SPECIAL</span>
+                            <h2>포 치즈 골드 피자</h2>
+                            <p>모짜렐라·체다·고다·파마산<br>4가지 치즈로 만든 궁극의 치즈 피자!</p>
+                            <button class="slide-cta" onclick="scrollToMenu()">자세히 보기 →</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="slide-nav prev-btn" onclick="changeSlide(-1)">❮</button>
+            <button class="slide-nav next-btn" onclick="changeSlide(1)">❯</button>
+
+            <div class="slide-dots" id="slideDots">
+                <button class="dot active" onclick="goToSlide(0)"></button>
+                <button class="dot" onclick="goToSlide(1)"></button>
+                <button class="dot" onclick="goToSlide(2)"></button>
+                <button class="dot" onclick="goToSlide(3)"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTENT 1: MENU ===== -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="section-head">
+                <span class="sec-tag">🍕 OUR MENU</span>
+                <h2>피자 메뉴 소개</h2>
+                <p>피자고고만의 특별한 레시피로 만든 다양한 피자를 만나보세요!</p>
+            </div>
+
+            <div class="menu-filter">
+                <button class="filter-btn active" onclick="filterMenu('all', this)">전체</button>
+                <button class="filter-btn" onclick="filterMenu('한국식', this)">한국식</button>
+                <button class="filter-btn" onclick="filterMenu('클래식', this)">클래식</button>
+                <button class="filter-btn" onclick="filterMenu('스파이시', this)">스파이시</button>
+                <button class="filter-btn" onclick="filterMenu('채식', this)">채식</button>
+            </div>
+
+            <div class="menu-grid" id="menuGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== CONTENT 2: STORY ===== -->
+    <section class="story-section" id="story">
+        <div class="container">
+            <div class="section-head light">
+                <span class="sec-tag story-tag">✨ OUR STORY</span>
+                <h2>피자고고 브랜드 스토리</h2>
+                <p>20년의 전통, 최고의 맛을 이어오다</p>
+            </div>
+
+            <div class="story-wrap">
+                <div class="story-mascot">
+                    <div class="mascot-wrap">
+                        <div class="mascot-pizza">🍕</div>
+                        <div class="speech-bubble">
+                            <p>20년 동안<br>변함없는 맛!</p>
+                            <span>😋</span>
+                        </div>
+                    </div>
+                    <div class="mascot-shadow"></div>
+                </div>
+
+                <div class="story-timeline">
+                    <div class="tl-item">
+                        <div class="tl-left">
+                            <div class="tl-year">2004</div>
+                        </div>
+                        <div class="tl-dot-wrap">
+                            <div class="tl-line"></div>
+                            <div class="tl-dot"></div>
+                        </div>
+                        <div class="tl-content">
+                            <h3>🏪 피자고고의 시작</h3>
+                            <p>작은 동네 피자가게에서 시작된 꿈. 신선한 재료와 정성 가득한 레시피로 동네 최고의 피자집이 되었습니다.</p>
+                        </div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-left">
+                            <div class="tl-year">2010</div>
+                        </div>
+                        <div class="tl-dot-wrap">
+                            <div class="tl-line"></div>
+                            <div class="tl-dot"></div>
+                        </div>
+                        <div class="tl-content">
+                            <h3>🎉 전국 50호점 달성</h3>
+                            <p>맛의 입소문이 전국으로 퍼지며 불과 6년 만에 전국 50개 매장을 운영하는 브랜드로 성장했습니다.</p>
+                        </div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-left">
+                            <div class="tl-year">2018</div>
+                        </div>
+                        <div class="tl-dot-wrap">
+                            <div class="tl-line"></div>
+                            <div class="tl-dot"></div>
+                        </div>
+                        <div class="tl-content">
+                            <h3>🏆 신선도 1등 브랜드 선정</h3>
+                            <p>국내 유명 식품 연구소의 신선도 평가에서 당당히 1위를 차지하며 품질을 인정받았습니다.</p>
+                        </div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-left">
+                            <div class="tl-year">2024</div>
+                        </div>
+                        <div class="tl-dot-wrap">
+                            <div class="tl-dot"></div>
+                        </div>
+                        <div class="tl-content">
+                            <h3>🎊 20주년 & 전국 200호점</h3>
+                            <p>창업 20주년을 맞아 전국 200개 매장 돌파! 앞으로도 변함없는 맛과 신선함으로 여러분 곁에 함께합니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="values-row">
+                <div class="value-card">
+                    <div class="value-icon">🌿</div>
+                    <h3>신선한 재료</h3>
+                    <p>매일 아침 신선한 재료를 직접 공수하여 최고의 맛을 보장합니다</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">👨‍🍳</div>
+                    <h3>장인의 레시피</h3>
+                    <p>20년간 갈고닦은 장인의 비밀 레시피로 만드는 특별한 피자</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">❤️</div>
+                    <h3>고객 최우선</h3>
+                    <p>한 분 한 분에게 최고의 경험을 드리기 위해 항상 노력합니다</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🚀</div>
+                    <h3>빠른 배달</h3>
+                    <p>주문 후 30분 이내 따뜻하게! 언제 어디서나 빠른 배달을 약속합니다</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTENT 3: FRANCHISE ===== -->
+    <section class="franchise-section" id="franchise">
+        <div class="container">
+            <div class="section-head">
+                <span class="sec-tag">📍 FIND US</span>
+                <h2>피자고고 매장 찾기</h2>
+                <p>전국 200개 매장에서 피자고고를 만나보세요!</p>
+            </div>
+
+            <div class="franchise-wrap">
+                <div class="map-area">
+                    <div class="map-search-bar">
+                        <input type="text" id="locationInput" placeholder="지역을 입력하세요 (예: 강남, 홍대, 신촌...)">
+                        <button onclick="searchLocation()">🔍 검색</button>
+                    </div>
+                    <div class="map-wrapper">
+                        <iframe
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=126.73%2C37.44%2C127.18%2C37.68&amp;layer=mapnik"
+                            width="100%"
+                            height="420"
+                            frameborder="0"
+                            title="피자고고 매장 지도">
+                        </iframe>
+                    </div>
+                    <div class="store-list">
+                        <div class="store-item">🍕 <strong>강남점</strong> — 서울 강남구 테헤란로 123</div>
+                        <div class="store-item">🍕 <strong>홍대점</strong> — 서울 마포구 홍익로 45</div>
+                        <div class="store-item">🍕 <strong>신촌점</strong> — 서울 서대문구 신촌로 67</div>
+                        <div class="store-item">🍕 <strong>건대점</strong> — 서울 광진구 능동로 89</div>
+                    </div>
+                </div>
+
+                <div class="franchise-cta">
+                    <div class="cta-icon">🚀</div>
+                    <h3>함께 성공을<br>만들어 가요!</h3>
+                    <p>피자고고와 함께라면<br>성공적인 창업이 가능합니다</p>
+                    <ul>
+                        <li>✅ 본사 전폭 지원 시스템</li>
+                        <li>✅ 20년 브랜드 파워</li>
+                        <li>✅ 전담 마케팅 지원</li>
+                        <li>✅ 원재료 직접 공급</li>
+                        <li>✅ 창업 후 지속 케어</li>
+                    </ul>
+                    <a href="#" class="franchise-btn" onclick="alert('창업 문의 페이지로 이동합니다! 🍕'); return false;">창업 문의하기 🍕</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MYPAGE ===== -->
+    <section class="mypage-section" id="mypage">
+        <div class="container">
+            <div class="section-head">
+                <span class="sec-tag">👤 MY PAGE</span>
+                <h2>마이페이지</h2>
+                <p>나만의 피자고고를 즐겨보세요!</p>
+            </div>
+            <div class="mypage-grid">
+                <div class="mypage-card" onclick="alert('로그인이 필요합니다 🍕')">
+                    <div class="mypage-icon">🛒</div>
+                    <h3>주문내역</h3>
+                    <p>내 주문 내역을 확인하세요</p>
+                </div>
+                <div class="mypage-card" onclick="alert('로그인이 필요합니다 🍕')">
+                    <div class="mypage-icon">❤️</div>
+                    <h3>찜한 메뉴</h3>
+                    <p>내가 좋아하는 피자 모음</p>
+                </div>
+                <div class="mypage-card" onclick="alert('로그인이 필요합니다 🍕')">
+                    <div class="mypage-icon">⭐</div>
+                    <h3>리뷰 작성</h3>
+                    <p>맛있었던 피자 후기 남기기</p>
+                </div>
+                <div class="mypage-card" onclick="alert('로그인이 필요합니다 🍕')">
+                    <div class="mypage-icon">🎁</div>
+                    <h3>쿠폰함</h3>
+                    <p>보유 중인 쿠폰 확인</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <span>🍕</span>
+                    <span class="footer-logo-text">피자<em>고고</em></span>
+                </div>
+                <p class="footer-slogan">20년 전통의 맛을 이어가다</p>
+                <div class="footer-sns">
+                    <a href="#" title="Instagram">📸</a>
+                    <a href="#" title="YouTube">📺</a>
+                    <a href="#" title="Kakao">💬</a>
+                    <a href="#" title="Blog">📝</a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>고객센터</h4>
+                <ul>
+                    <li><a href="#">공지사항</a></li>
+                    <li><a href="#">자주묻는질문</a></li>
+                    <li><a href="#">1:1 문의</a></li>
+                    <li><a href="#">배달 현황</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>문의하기</h4>
+                <ul>
+                    <li><a href="#">창업 문의</a></li>
+                    <li><a href="#">제휴 문의</a></li>
+                    <li><a href="#">광고 문의</a></li>
+                    <li><a href="#">채용 정보</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col footer-info-col">
+                <h4>회사 정보</h4>
+                <p>🏢 (주)피자고고</p>
+                <p>📍 서울특별시 마포구 피자로 99, 고고빌딩 5층</p>
+                <p>📞 고객센터: 1588-4646 (GOGO)</p>
+                <p>✉️ info@pizzagogo.co.kr</p>
+                <p>👤 대표이사: 김고고</p>
+                <p>📋 사업자등록번호: 123-45-67890</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2024 피자고고 (PizzaGoGo). All Rights Reserved.</p>
+            <div class="footer-policy">
+                <a href="#">개인정보처리방침</a>
+                <a href="#">이용약관</a>
+                <a href="#">사이트맵</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()" title="맨 위로">🍕</button>
+
+    <!-- Pizza Detail Modal -->
+    <div class="modal" id="pizzaModal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
